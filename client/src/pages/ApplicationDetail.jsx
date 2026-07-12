@@ -1,25 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../api/axios';
+import ReactMarkdown from 'react-markdown';
 
 function ApplicationDetail() {
   const { id } = useParams();
-
   const [application, setApplication] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   const [questions, setQuestions] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState('');
-
   const [resumes, setResumes] = useState([]);
   const [selectedResumeId, setSelectedResumeId] = useState('');
-
   const [coverLetter, setCoverLetter] = useState(null);
   const [generatingLetter, setGeneratingLetter] = useState(false);
   const [letterError, setLetterError] = useState('');
-
   const [analysis, setAnalysis] = useState(null);
   const [generatingAnalysis, setGeneratingAnalysis] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
@@ -141,13 +137,12 @@ function ApplicationDetail() {
           <div
             style={{
               marginTop: '16px',
-              whiteSpace: 'pre-wrap',
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: '14px',
               lineHeight: '1.6',
             }}
           >
-            {questions}
+            <ReactMarkdown>{questions}</ReactMarkdown>
           </div>
         )}
       </div>
@@ -212,13 +207,12 @@ function ApplicationDetail() {
           <div
             style={{
               marginTop: '16px',
-              whiteSpace: 'pre-wrap',
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: '14px',
               lineHeight: '1.6',
             }}
           >
-            {analysis}
+            <ReactMarkdown>{analysis}</ReactMarkdown>
           </div>
         )}
       </div>
