@@ -11,11 +11,9 @@
   --stamp-grey: #6B655A;
   --line: #D8CFB8;
 }
-
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   background-color: var(--paper-bg);
@@ -26,31 +24,26 @@ body {
   font-family: 'Work Sans', sans-serif;
   min-height: 100vh;
 }
-
 h1, h2, h3 {
   font-family: 'Zilla Slab', serif;
   color: var(--ink);
   margin: 0;
 }
-
 a {
   color: var(--brass-dark);
   font-weight: 600;
   text-decoration: none;
   border-bottom: 2px solid var(--brass);
 }
-
 a:hover {
   color: var(--stamp-blue);
   border-bottom-color: var(--stamp-blue);
 }
-
 .page {
   max-width: 1000px;
   margin: 50px auto;
   padding: 0 20px;
 }
-
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -59,12 +52,10 @@ a:hover {
   padding-bottom: 14px;
   margin-bottom: 24px;
 }
-
 .page-header h2 {
   font-size: 30px;
   letter-spacing: 0.5px;
 }
-
 .card {
   background: var(--paper-card);
   border: 1px solid var(--line);
@@ -73,7 +64,6 @@ a:hover {
   padding: 20px 24px;
   margin-bottom: 24px;
 }
-
 .card h3 {
   font-size: 18px;
   text-transform: uppercase;
@@ -83,14 +73,12 @@ a:hover {
   border-bottom: 1px dashed var(--line);
   padding-bottom: 8px;
 }
-
 .field-row {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
 }
-
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -105,12 +93,10 @@ select {
   color: var(--ink);
   font-size: 14px;
 }
-
 input:focus, select:focus {
   outline: none;
   border-color: var(--brass);
 }
-
 button {
   font-family: 'Work Sans', sans-serif;
   font-weight: 600;
@@ -122,46 +108,37 @@ button {
   cursor: pointer;
   letter-spacing: 0.3px;
 }
-
 button:hover {
   background: var(--brass-dark);
 }
-
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
-
 button.secondary {
   background: var(--paper-card);
   color: var(--ink);
 }
-
 button.secondary:hover {
   background: var(--paper-bg);
 }
-
 button.danger {
   background: var(--paper-card);
   color: var(--stamp-red);
   border-color: var(--stamp-red);
 }
-
 button.danger:hover {
   background: var(--stamp-red);
   color: var(--paper-card);
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
 }
-
 thead tr {
   border-bottom: 2px solid var(--ink);
 }
-
 th {
   text-align: left;
   padding: 10px 8px;
@@ -171,16 +148,13 @@ th {
   letter-spacing: 1px;
   color: var(--ink-soft);
 }
-
 tbody tr {
   border-bottom: 1px dashed var(--line);
 }
-
 td {
   padding: 12px 8px;
   font-size: 15px;
 }
-
 .stamp {
   display: inline-block;
   font-family: 'IBM Plex Mono', monospace;
@@ -193,20 +167,17 @@ td {
   border-radius: 3px;
   transform: rotate(-2deg);
 }
-
 .stamp-applied { color: var(--stamp-grey); }
 .stamp-oa { color: var(--brass-dark); }
 .stamp-interviewing { color: var(--stamp-blue); }
 .stamp-offer { color: var(--stamp-green); }
 .stamp-rejected { color: var(--stamp-red); }
 .stamp-withdrawn { color: var(--ink-soft); }
-
 .error-text {
   color: var(--stamp-red);
   font-weight: 500;
   font-size: 14px;
 }
-
 .auth-page {
   max-width: 400px;
   margin: 100px auto;
@@ -216,16 +187,13 @@ td {
   border-radius: 4px;
   box-shadow: 4px 4px 0 rgba(31,45,38,0.1);
 }
-
 .auth-page h2 {
   font-size: 26px;
   margin-bottom: 20px;
 }
-
 .field-block {
   margin-bottom: 14px;
 }
-
 .field-block label {
   display: block;
   font-family: 'IBM Plex Mono', monospace;
@@ -235,7 +203,338 @@ td {
   color: var(--ink-soft);
   margin-bottom: 6px;
 }
-
 .field-block input {
   width: 100%;
+}
+/* ---- Login split layout ---- */
+.auth-split {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: row-reverse;
+}
+.auth-branding {
+  flex: 1 1 46%;
+  background: var(--ink);
+  color: var(--paper-card);
+  position: relative;
+  overflow: hidden;
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(241,236,221,0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.auth-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--line);
+  margin-bottom: 10px;
+}
+.auth-wordmark {
+  font-family: 'Zilla Slab', serif;
+  font-size: 52px;
+  line-height: 1.05;
+  margin: 0 0 18px 0;
+  color: var(--paper-card);
+}
+.auth-tagline {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  color: #D8CFB8;
+  max-width: 340px;
+  line-height: 1.5;
+}
+.auth-stamps {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.auth-stamps .stamp {
+  border-color: currentColor;
+}
+.stamp-light-brass { color: #E4B563; }
+.stamp-light-blue { color: #8FC1D4; }
+.stamp-light-green { color: #9BD1A8; }
+.auth-postmark {
+  position: absolute;
+  bottom: 40px;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  border: 3px double #D8CFB8;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.85;
+}
+.auth-postmark span {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 2px;
+  color: #D8CFB8;
+}
+.auth-postmark .pm-top {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.auth-postmark .pm-bottom {
+  font-size: 9px;
+}
+.auth-formside {
+  flex: 1 1 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--paper-bg);
+  min-height: 100vh;
+}
+.auth-card-wrap {
+  width: 100%;
+  max-width: 380px;
+  animation: fadeInUp 0.6s ease-out;
+}
+.auth-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.auth-form-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+/* ---- Login v2: animated illustration ---- */
+.auth-illustration {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 32px auto;
+}
+.auth-orbit-icon {
+  position: absolute;
+  font-size: 34px;
+  animation: floaty 6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+.auth-orbit-icon.oi-2 { top: 10%; right: 8%; animation-delay: 0.8s; }
+.auth-orbit-icon.oi-3 { bottom: 5%; left: 30%; animation-delay: 2s; }
+.auth-orbit-icon.oi-4 { top: 40%; left: 0; animation-delay: 3.2s; }
+.auth-orbit-icon.oi-5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  animation-delay: 1.4s;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.auth-tagline-lg {
+  font-family: 'Zilla Slab', serif;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--paper-card);
+  max-width: 360px;
+  margin: 0 auto;
+}
+.auth-tagline-lg .accent {
+  color: #E4B563;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-orbit-icon,
+  .auth-card-wrap {
+    animation: none;
+  }
+}
+/* ---- Login v3/v4: polish pass ---- */
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Zilla Slab', serif;
+  font-size: 18px;
+  color: var(--paper-card);
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+.auth-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #E4B563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper-bg);
+  padding: 0 12px;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.input-with-icon:focus-within {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px rgba(184,134,43,0.15);
+}
+.input-with-icon .field-icon {
+  display: flex;
+  align-items: center;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.input-with-icon input {
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 0 !important;
+  flex: 1;
+  font-size: 14px;
+}
+.input-with-icon input:focus {
+  outline: none;
+  border: none !important;
+  box-shadow: none !important;
+}
+.password-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--ink-soft);
+  transition: color 200ms ease;
+}
+.password-toggle:hover {
+  background: none;
+  color: var(--brass-dark);
+}
+.btn-primary-lg {
+  height: 46px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: background 200ms ease, transform 200ms ease;
+}
+.btn-primary-lg:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,253,246,0.4);
+  border-top-color: var(--paper-card);
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.auth-extra-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 18px 0;
+}
+.auth-forgot {
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--line);
+  cursor: default;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--ink-soft);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.btn-google {
+  width: 100%;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: default;
+  opacity: 0.75;
+  border-radius: 10px;
+  height: 44px;
+}
+.btn-google:hover {
+  background: var(--paper-card);
+}
+.auth-trust-line {
+  margin-top: 24px;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--ink-soft);
+}
+@media (max-width: 860px) {
+  .auth-split {
+    flex-direction: column;
+  }
+  .auth-branding {
+    padding: 40px 28px;
+  }
+  .auth-wordmark {
+    font-size: 38px;
+  }
+  .auth-postmark {
+    display: none;
+  }
+  .auth-formside {
+    padding: 32px 20px;
+  }
+  .auth-illustration {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+  }
+  .auth-tagline-lg {
+    font-size: 22px;
+  }
 }
